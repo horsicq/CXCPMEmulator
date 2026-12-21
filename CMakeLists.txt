@@ -1,0 +1,12 @@
+cmake_minimum_required(VERSION 3.21)
+project(CXCPMEmulator VERSION 0.1.0 LANGUAGES C CXX)
+
+include(CTest)
+include("../CXEmulator/cmake/RetroFrontend.cmake")
+set(XXEMUL_ENABLE_CPM ON)
+set(CX_RETRO_GUEST_CPU ON)
+cx_retro_frontends(CXCPMEmulator "src/guest.c")
+if(NOT TARGET xxemul::cpm)
+    message(FATAL_ERROR "CXCPMEmulator requires xxemul::cpm. Enable XXEMUL_ENABLE_CPM before adding xxemul.")
+endif()
+target_link_libraries(CXCPMEmulator_guest PRIVATE xxemul::cpm)
