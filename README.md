@@ -8,6 +8,8 @@ Run CP/M COM programs using modeled CP/M 2.2 console and file services.
 CXCPMEmulator PROGRAM.COM
 ```
 
+You can leave out `.COM`.
+
 Use `CXCPMEmulatorTUI` for the terminal interface or `CXCPMEmulatorGUI` for the desktop interface. Z80 is the default CPU. Use `--format 8080` for Intel 8080 behavior or `--workdir` to map a directory to drive A:.
 
 ## Build and package
